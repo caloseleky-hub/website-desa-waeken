@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kantor Desa Waeken</title>
+<style>
+:root{--hijau:#0f4c3a;--muda:#e8f0e9;--emas:#e2b04a;--teks:#1d2a25;--abu:#5c6b64;--bg:#fbfaf6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--teks)}
+.wrap{width:min(1040px,100% - 40px);margin:auto}
+.draf{background:var(--emas);text-align:center;font-size:13px;padding:6px 16px}
+header{position:sticky;top:0;background:#fbfaf6f2;border-bottom:1px solid #e3e6df;z-index:2}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;padding:12px 0}
+.brand{font-weight:700;color:var(--hijau)}
+nav{display:flex;gap:18px;font-size:14px} nav a{color:var(--abu);text-decoration:none;padding:4px 0}
+.hero{background:var(--hijau);color:#fff;padding:clamp(56px,10vw,112px) 0 0}
+.hero small{color:var(--emas);font-weight:600;font-size:14px}
+h1{font:700 clamp(38px,7vw,68px)/1.08 Georgia,serif;margin:10px 0 18px}
+.hero p{max-width:520px;color:#d5e4dc}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{padding:12px 22px;border-radius:99px;text-decoration:none;font-weight:600;background:var(--emas);color:var(--teks)}
+.btn.alt{background:none;color:#fff;border:1px solid #ffffff66}
+.hero svg{display:block;width:100%;height:clamp(50px,9vw,110px);margin-top:40px}
+section{padding:clamp(48px,7vw,80px) 0}
+h2{font:700 clamp(26px,4vw,34px)/1.2 Georgia,serif;color:var(--hijau);margin-bottom:8px}
+.sub{color:var(--abu);margin-bottom:28px;max-width:600px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;align-items:start}
+.card{background:#fff;border:1px solid #e3e6df;border-radius:16px;padding:22px}
+summary{cursor:pointer;list-style:none;position:relative;padding-right:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:0;font-size:22px;color:var(--hijau)}
+details[open] summary::after{content:"\2212"}
+summary span{display:block;font-size:14px;color:var(--abu)}
+.card ul{margin:14px 0 0 18px;font-size:14px}
+.tint{background:var(--muda)}
+h3{font-size:17px;color:var(--hijau);margin-bottom:6px}
+.isi{color:#8a5a00;background:#fdf1d3;border-radius:4px;padding:0 6px;font-size:.92em}
+ol{list-style:none;counter-reset:n} ol li{counter-increment:n}
+ol li::before{content:counter(n);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--hijau);color:#fff;margin-bottom:12px;font-weight:700}
+dt{font-size:13px;color:var(--abu)} dd{margin-bottom:14px}
+.peta{display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:var(--hijau);color:#fff;align-self:stretch}
+.peta b{font:700 30px Georgia,serif} .peta .btn{align-self:start}
+footer{background:#0a3327;color:#b9cdc3;font-size:14px;padding:28px 0}
+</style></head><body>
+<div class="draf">Draf rancangan, belum menjadi situs resmi. Bagian bertanda kuning perlu dilengkapi.</div>
+<header><div class="wrap"><div class="brand">Desa Waeken</div>
+<nav><a href="#profil">Profil</a><a href="#layanan">Layanan</a><a href="#alur">Alur</a><a href="#kontak">Kontak</a></nav><button class="masuk" onclick="buka()">Masuk</button></div></header>
+<div class="hero"><div class="wrap"><small>Kabupaten Buru Selatan, Maluku</small>
+<h1>Kantor Desa<br>Waeken</h1>
+<p>Informasi desa dan panduan pelayanan administrasi bagi warga, dalam satu halaman yang mudah dibuka dari ponsel.</p>
+<div class="btns"><a class="btn" href="#layanan">Lihat layanan</a><a class="btn alt" href="#kontak">Lokasi kantor</a></div></div>
+<svg viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 200 25 380 68 620 8 850 72 1020 35 1200 60V110H0Z" fill="#1c6a50"/><path d="M0 90Q300 50 600 85T1200 80V110H0Z" fill="#fbfaf6"/></svg></div>
+<section id="profil"><div class="wrap"><h2>Profil Desa</h2><p class="sub">Gambaran singkat pemerintahan dan wilayah Desa Waeken.</p>
+<div class="grid">
+<div class="card"><h3>Kepala Desa</h3><p class="isi" id="v-kades">Isi nama kepala desa</p></div>
+<div class="card"><h3>Visi</h3><p class="isi" id="v-visi">Isi visi desa</p></div>
+<div class="card"><h3>Data Wilayah</h3><p class="isi" id="v-wilayah">Isi jumlah dusun, KK, dan penduduk</p></div>
+</div></div></section>
+<section id="layanan" class="tint"><div class="wrap"><h2>Layanan Administrasi</h2><p class="sub">Ketuk layanan untuk melihat contoh persyaratan. Pastikan kembali ke kantor desa.</p><div class="grid"><details class="card"><summary><b>Surat Keterangan Domisili</b><span>Keterangan tempat tinggal warga.</span></summary><ul><li>Fotokopi KTP</li><li>Fotokopi Kartu Keluarga</li><li>Pengantar RT atau kepala dusun</li></ul></details><details class="card"><summary><b>Surat Keterangan Usaha</b><span>Untuk pelaku usaha di desa.</span></summary><ul><li>Fotokopi KTP</li><li>Fotokopi Kartu Keluarga</li><li>Nama dan alamat usaha</li></ul></details><details class="card"><summary><b>Surat Keterangan Tidak Mampu</b><span>Untuk bantuan sosial, sekolah, atau kesehatan.</span></summary><ul><li>Fotokopi KTP</li><li>Fotokopi Kartu Keluarga</li><li>Penjelasan keperluan surat</li></ul></details><details class="card"><summary><b>Pengantar KTP dan KK</b><span>Pengantar untuk urusan kependudukan.</span></summary><ul><li>Kartu Keluarga lama</li><li>Akta lahir atau ijazah</li><li>Surat nikah, jika ada</li></ul></details><details class="card"><summary><b>Keterangan Kelahiran</b><span>Dasar pengurusan akta kelahiran.</span></summary><ul><li>Keterangan lahir dari bidan atau penolong</li><li>KTP kedua orang tua</li><li>Kartu Keluarga</li></ul></details><details class="card"><summary><b>Keterangan Kematian</b><span>Pelaporan warga yang meninggal.</span></summary><ul><li>KTP almarhum atau almarhumah</li><li>Kartu Keluarga</li><li>KTP pelapor</li></ul></details></div></div></section>
+<section id="alur"><div class="wrap"><h2>Alur Pelayanan</h2><p class="sub">Tiga langkah mengurus surat.</p><ol class="grid">
+<li class="card"><h3>Siapkan berkas</h3>Lengkapi persyaratan sesuai jenis surat.</li>
+<li class="card"><h3>Datang ke kantor</h3>Serahkan berkas kepada petugas untuk diperiksa.</li>
+<li class="card"><h3>Ambil surat</h3>Surat diambil setelah diverifikasi dan ditandatangani.</li></ol></div></section>
+<section id="kontak" class="tint"><div class="wrap"><h2>Kontak dan Lokasi</h2><p class="sub">Kunjungi kantor desa pada jam pelayanan.</p><div class="grid">
+<div class="card"><dl><dt>Alamat</dt><dd>Nusarua, Waeken, Kabupaten Buru Selatan, Maluku</dd>
+<dt>Jam pelayanan</dt><dd><span class="isi" id="v-jam">Isi hari dan jam (WIT)</span></dd>
+<dt>Telepon / WhatsApp</dt><dd><span class="isi" id="v-telp">Isi nomor kantor</span></dd>
+<dt>Email</dt><dd><span class="isi" id="v-email">Isi email desa</span></dd></dl></div>
+<div class="card peta"><div><p>Plus Code Google Maps</p><b>8CGV+69</b></div><a class="btn" href="https://www.google.com/maps/search/?api=1&query=8CGV%2B69+Waeken+Buru+Selatan" target="_blank" rel="noopener">Buka di Google Maps</a></div>
+</div></div></section>
+<footer><div class="wrap">Kantor Desa Waeken · Kabupaten Buru Selatan</div></footer>
+<style>
+.masuk{font:600 14px system-ui;background:var(--hijau);color:#fff;border:0;border-radius:99px;padding:7px 18px;cursor:pointer}
+dialog{width:min(720px,100% - 24px);max-height:90vh;margin:auto;border:0;border-radius:18px;padding:22px;color:var(--teks);background:var(--bg)}
+dialog::backdrop{background:#000a}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+dialog label{display:block;font-size:14px;margin:12px 0 4px}
+dialog input,dialog select{width:100%;font:16px system-ui;padding:10px 12px;border:1px solid #cbd3cc;border-radius:10px;background:#fff}
+dialog button.b{font:600 14px system-ui;background:var(--hijau);color:#fff;border:0;border-radius:99px;padding:10px 18px;margin:12px 6px 0 0;cursor:pointer}
+dialog button.g{background:#dfe7e1;color:var(--teks)}
+.item{background:#fff;border:1px solid #e3e6df;border-radius:12px;padding:14px;margin-top:10px;font-size:14px}
+.note{font-size:13px;background:#fdf1d3;color:#6b4500;border-radius:8px;padding:8px 12px;margin-top:12px}
+.err{color:#a4161a;font-size:14px;margin-top:8px}
+</style>
+<dialog id="dlg"><div class="top"><h3 id="judul"></h3><button class="b g" style="margin:0" onclick="dlg.close()">Tutup</button></div><div id="isi"></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const awal={kades:"Bapak Contoh",jam:"",telp:"",email:"",visi:"",wilayah:"",surat:[],kas:[]};
+let db={...awal};try{db={...awal,...JSON.parse(localStorage.getItem("waeken")||"{}")}}catch(e){}
+const simpan=()=>{try{localStorage.setItem("waeken",JSON.stringify(db))}catch(e){}tampil()};
+const aman=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g," ");
+const peran={
+ kades:{n:"Kepala Desa (Admin)",t:"Apa kode jabatan kepala desa?",j:"kades123"},
+ sekre:{n:"Sekretaris",t:"Apa kode jabatan sekretaris?",j:"sekre123"},
+ kasir:{n:"Kasir",t:"Apa kode jabatan kasir?",j:"kasir123"},
+ warga:{n:"Masyarakat",t:"Siapa nama kepala desa Waeken?"}};
+let user=null;
+const jenis=[...document.querySelectorAll("#layanan summary b")].map(e=>e.textContent);
+function tampil(){for(const k of ["kades","visi","wilayah","jam","telp","email"]){const e=$("v-"+k);if(!e)continue;const v=db[k];if(v&&!(k==="kades"&&v===awal.kades)){e.textContent=v;e.className=""}}}
+function buka(){user?panel():login();if(!$("dlg").open)$("dlg").showModal()}
+function login(){
+ $("judul").textContent="Masuk";
+ $("isi").innerHTML=`<form id="f"><label for="r">Masuk sebagai</label><select id="r">${Object.entries(peran).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("")}</select>
+ <label for="nm">Nama Anda</label><input id="nm" required maxlength="60"><label for="jw" id="tny"></label><input id="jw" required autocomplete="off">
+ <p class="note" id="hint"></p><p class="err" id="err" role="alert"></p><button class="b">Masuk</button></form>`;
+ const ganti=()=>{const p=peran[$("r").value];$("tny").textContent=p.t;$("jw").type=p.j?"password":"text";$("hint").textContent="Mode demo. Jawaban: "+(p.j||db.kades)};
+ $("r").onchange=ganti;ganti();
+ $("f").onsubmit=e=>{e.preventDefault();const r=$("r").value,nm=$("nm").value.trim(),benar=peran[r].j||db.kades;
+  if(!nm||norm($("jw").value)!==norm(benar)){$("err").textContent="Jawaban belum tepat. Coba lagi.";return}
+  user={r,nm};panel()};
+}
+function daftar(list,tombol){return list.length?list.map(s=>`<div class="item"><b>${aman(s.jenis)}</b><br>${aman(s.nama)} · ${aman(s.perlu)}<br>Status: <b>${s.status}</b><br>${tombol?tombol(s):""}</div>`).join(""):'<div class="item">Belum ada data.</div>'}
+const aksi=(s,ke,label)=>`<button class="b" data-id="${s.id}" data-ke="${ke}">${label}</button>`;
+function panel(){
+ const r=user.r;$("judul").textContent=peran[r].n+": "+user.nm;let h="";
+ if(r==="warga"){h=`<form id="f"><label for="js">Jenis surat</label><select id="js">${jenis.map(j=>`<option>${j}</option>`).join("")}</select><label for="pl">Keperluan</label><input id="pl" required maxlength="120"><button class="b">Kirim permohonan</button></form><h3 style="margin-top:20px">Permohonan saya</h3>`+daftar(db.surat.filter(s=>norm(s.nama)===norm(user.nm)))}
+ if(r==="sekre")h="<h3>Periksa berkas</h3>"+daftar(db.surat,s=>s.status==="Menunggu pemeriksaan"?aksi(s,"Menunggu persetujuan","Berkas lengkap")+aksi(s,"Ditolak","Tolak"):"");
+ if(r==="kasir"){h=`<h3>Catat penerimaan kas</h3><form id="f"><label for="kn">Keterangan</label><input id="kn" required maxlength="100"><label for="jm">Jumlah (Rp)</label><input id="jm" type="number" min="1" required><button class="b">Simpan</button></form><div class="item"><b>Total: Rp${db.kas.reduce((a,k)=>a+k.jml,0).toLocaleString("id-ID")}</b>${db.kas.map(k=>`<br>${aman(k.ket)}: Rp${k.jml.toLocaleString("id-ID")}`).join("")}</div>`}
+ if(r==="kades"){h="<h3>Persetujuan surat</h3>"+daftar(db.surat,s=>s.status==="Menunggu persetujuan"?aksi(s,"Disetujui, silakan diambil","Setujui")+aksi(s,"Ditolak","Tolak"):"")+`<h3 style="margin-top:20px">Ubah data website</h3><form id="f">${[["kades","Nama kepala desa"],["visi","Visi desa"],["wilayah","Data wilayah"],["jam","Jam pelayanan"],["telp","Telepon / WhatsApp"],["email","Email"]].map(([k,l])=>`<label for="e-${k}">${l}</label><input id="e-${k}" value="${aman(db[k])}" ${k==="kades"?"required":""}>`).join("")}<button class="b">Simpan data</button></form>`}
+ $("isi").innerHTML=h+'<button class="b g" id="out">Keluar</button>';
+ $("out").onclick=()=>{user=null;login()};
+ $("isi").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{db.surat.find(s=>s.id==b.dataset.id).status=b.dataset.ke;simpan();panel()});
+ const f=$("f");if(f)f.onsubmit=e=>{e.preventDefault();
+  if(r==="warga")db.surat.push({id:Date.now(),nama:user.nm,jenis:$("js").value,perlu:$("pl").value.trim(),status:"Menunggu pemeriksaan"});
+  if(r==="kasir")db.kas.push({ket:$("kn").value.trim(),jml:Number($("jm").value)});
+  if(r==="kades")for(const k of ["kades","visi","wilayah","jam","telp","email"])db[k]=$("e-"+k).value.trim();
+  simpan();panel()};
+}
+tampil();
+</script>
+</body></html>
